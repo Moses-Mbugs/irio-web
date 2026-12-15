@@ -1,0 +1,270 @@
+/* ═══ TRY IT — AI chef widget (js/try-irio.js) ═══════════════════════ */
+#try {
+  padding: 96px 0;
+  background:
+    radial-gradient(rgba(31, 27, 23, 0.16) 1.4px, transparent 1.6px) 0 0 / 12px 12px,
+    var(--mustard);
+  border-top: var(--line);
+  scroll-margin-top: var(--nav-h);
+}
+#try .section-sub { color: var(--ink); max-width: 620px; }
+#try .section-header { margin-bottom: 40px; }
+
+.ti-root { min-height: 520px; }
+.ti-visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.ti-app {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 28px;
+  align-items: start;
+}
+.ti-panel {
+  background: var(--cream);
+  border: var(--line);
+  box-shadow: var(--hard-shadow);
+  min-width: 0;
+}
+.ti-left { padding: 22px; }
+.ti-right { min-height: 520px; display: flex; scroll-margin-top: calc(var(--nav-h) + 16px); }
+.ti-right > * { flex: 1; }
+
+.ti-step {
+  display: flex; align-items: center; gap: 10px;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  text-transform: uppercase; letter-spacing: 0.02em;
+  font-size: 22px; margin-bottom: 14px;
+}
+.ti-step:not(:first-child) { margin-top: 24px; }
+.ti-step span {
+  display: inline-grid; place-items: center;
+  width: 30px; height: 30px; font-size: 17px;
+  background: var(--tomato); color: var(--cream); border: var(--line-thin);
+}
+
+/* search + groups */
+.ti-search input {
+  width: 100%;
+  font: inherit; font-size: 16px;
+  padding: 11px 14px;
+  background: var(--white);
+  border: var(--line-thin);
+  border-radius: 0;
+  color: var(--ink);
+}
+.ti-search input:focus { outline: 3px solid var(--mustard); outline-offset: 0; }
+.ti-groups {
+  display: flex; gap: 6px; overflow-x: auto;
+  margin: 12px 0 0; padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.ti-group {
+  flex: none;
+  font-family: "Courier New", Courier, monospace; font-weight: 700;
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 7px 10px;
+  border: var(--line-thin); background: var(--paper);
+  color: var(--ink);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.ti-group.is-on { background: var(--deep-blue); color: var(--cream); }
+.ti-count:empty { display: none; }
+.ti-count {
+  min-width: 18px; padding: 0 4px; font-size: 11px; line-height: 18px; text-align: center;
+  background: var(--tomato); color: var(--cream);
+}
+
+.ti-chips {
+  display: flex; flex-wrap: wrap; gap: 7px;
+  margin-top: 12px; padding: 12px;
+  min-height: 150px; max-height: 236px; overflow-y: auto;
+  background: var(--paper);
+  border: var(--line-thin);
+  align-content: flex-start;
+}
+.ti-chip {
+  font-size: 14px; font-weight: 700;
+  padding: 6px 10px;
+  border: 2px solid var(--ink);
+  background: var(--white); color: var(--ink);
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+.ti-chip:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--ink); }
+.ti-chip.is-on { background: var(--avocado); color: var(--cream); }
+.ti-chip-custom { background: var(--mustard); border-style: dashed; }
+.ti-empty { color: var(--ink-soft); font-size: 14px; }
+
+.ti-tray { margin-top: 14px; }
+.ti-tray-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: "Courier New", Courier, monospace; font-size: 13px; text-transform: uppercase; font-weight: 700;
+  margin-bottom: 8px;
+}
+.ti-tray-head b { background: var(--ink); color: var(--cream); padding: 1px 6px; margin-left: 4px; }
+.ti-link { color: var(--tomato-dark); text-decoration: underline; font-weight: 700; font-size: 13px; text-transform: uppercase; }
+.ti-tray-empty { font-size: 14px; color: var(--ink-soft); }
+.ti-tray-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.ti-pill {
+  font-size: 13px; font-weight: 700;
+  padding: 4px 8px;
+  background: var(--deep-blue); color: var(--cream);
+  border: 2px solid var(--ink);
+}
+.ti-pill span { margin-left: 4px; opacity: 0.8; }
+.ti-pill:hover { background: var(--tomato-dark); }
+
+/* meals */
+.ti-meals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ti-meal {
+  padding: 12px 6px;
+  font-weight: 800; text-transform: uppercase; font-size: 14px; letter-spacing: 0.03em;
+  border: var(--line); background: var(--white); color: var(--ink);
+  box-shadow: var(--hard-shadow-sm);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.ti-meal span { display: block; font-size: 20px; line-height: 1; margin-bottom: 4px; }
+.ti-meal.is-on {
+  background: var(--mustard);
+  transform: translate(3px, 3px); box-shadow: none;
+}
+
+.ti-cook { width: 100%; margin-top: 24px; padding: 16px 18px; font-size: 16px; }
+.ti-cook:disabled, .ti-btn:disabled {
+  background: var(--paper-2); color: var(--ink-soft); cursor: not-allowed;
+  transform: none; box-shadow: var(--hard-shadow-sm);
+}
+
+/* empty / loading / error */
+.ti-state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 40px 28px; gap: 12px;
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 14px, rgba(31, 27, 23, 0.04) 14px 28px);
+}
+.ti-state-title {
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  text-transform: uppercase; font-size: 30px; line-height: 1.05;
+}
+.ti-state-sub { color: var(--ink-soft); font-size: 16px; max-width: 360px; }
+.ti-root ol { list-style: none; }
+.ti-howto { counter-reset: h; text-align: left; display: grid; gap: 10px; margin-top: 8px; }
+.ti-howto li { counter-increment: h; display: flex; gap: 10px; align-items: center; font-weight: 700; }
+.ti-howto li::before {
+  content: counter(h);
+  display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none;
+  border: var(--line-thin); background: var(--mustard); font-size: 14px;
+}
+.ti-error .ti-state-title { color: var(--tomato-dark); }
+
+.ti-pot { display: flex; gap: 8px; height: 60px; align-items: flex-end; }
+.ti-pot span {
+  width: 18px; height: 18px; background: var(--tomato); border: var(--line-thin);
+  animation: ti-bounce 0.9s ease-in-out infinite;
+}
+.ti-pot span:nth-child(2) { background: var(--mustard); animation-delay: 0.15s; }
+.ti-pot span:nth-child(3) { background: var(--avocado); animation-delay: 0.3s; }
+@keyframes ti-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+
+/* recipe */
+.ti-recipe { display: flex; flex-direction: column; animation: ti-in 0.35s ease-out; }
+@keyframes ti-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.ti-recipe-head {
+  padding: 24px 26px 20px;
+  background: var(--deep-blue); color: var(--cream);
+  border-bottom: var(--line);
+}
+.ti-stamp {
+  display: inline-block;
+  font-family: "Courier New", Courier, monospace; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 3px 8px; background: var(--mustard); color: var(--ink); border: 2px solid var(--ink);
+  margin-bottom: 12px;
+}
+.ti-recipe-head h3 {
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  text-transform: uppercase; font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 40px); line-height: 1.02; letter-spacing: 0.015em;
+}
+.ti-recipe-head p { margin-top: 8px; opacity: 0.9; line-height: 1.55; }
+.ti-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ti-meta li {
+  font-family: "Courier New", Courier, monospace; font-size: 13px; text-transform: uppercase;
+  padding: 4px 9px; border: 2px solid var(--cream);
+}
+.ti-diff.easy { background: var(--avocado); }
+.ti-diff.medium { background: var(--mustard); color: var(--ink); border-color: var(--ink); }
+.ti-diff.hard { background: var(--tomato); }
+
+.ti-recipe-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.ti-recipe-body > section { padding: 22px 24px; }
+.ti-recipe-body > section + section { border-left: var(--line-thin); }
+.ti-recipe-body h4 {
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  text-transform: uppercase; font-weight: 400; font-size: 20px; margin-bottom: 12px;
+}
+.ti-recipe-body h4 small {
+  font-family: "Courier New", Courier, monospace; font-size: 11px; color: var(--ink-soft); margin-left: 6px;
+}
+.ti-ing { display: grid; gap: 8px; }
+.ti-ing li { display: flex; gap: 8px; align-items: baseline; font-size: 15px; line-height: 1.4; }
+.ti-ing em { color: var(--ink-soft); }
+.ti-tick {
+  flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; font-size: 12px; font-weight: 800;
+  background: var(--avocado); color: var(--cream); border: 2px solid var(--ink);
+  transform: translateY(3px);
+}
+.ti-ing li.is-buy .ti-tick { background: var(--mustard); color: var(--ink); }
+.ti-buy {
+  margin-left: auto; flex: none;
+  font-family: "Courier New", Courier, monospace; font-size: 11px; font-weight: 700; text-transform: uppercase;
+  padding: 1px 5px; border: 2px solid var(--ink); background: var(--mustard);
+}
+
+.ti-steps { display: grid; gap: 8px; }
+.ti-steps button {
+  width: 100%; text-align: left;
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 8px; font-size: 15px; line-height: 1.5; color: var(--ink);
+  border: 2px solid transparent;
+}
+.ti-steps button:hover { border-color: var(--ink); background: var(--white); }
+.ti-num {
+  flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px;
+  background: var(--tomato); color: var(--cream); border: 2px solid var(--ink);
+  font-weight: 800; font-size: 13px;
+}
+.ti-steps .is-done button { color: var(--ink-soft); text-decoration: line-through; }
+.ti-steps .is-done .ti-num { background: var(--avocado); }
+.ti-tip {
+  margin-top: 16px; padding: 12px 14px;
+  background: var(--paper); border: var(--line-thin); border-left: 8px solid var(--mustard);
+  font-size: 14px; line-height: 1.55;
+}
+.ti-tip b { display: block; font-family: "Courier New", Courier, monospace; text-transform: uppercase; font-size: 12px; margin-bottom: 2px; }
+
+.ti-recipe-foot {
+  display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between;
+  padding: 18px 24px 22px; border-top: var(--line-thin); margin-top: auto;
+  background: transparent; color: inherit; text-align: left;
+}
+.ti-btn { padding: 12px 18px; font-size: 14px; }
+
+@media (max-width: 900px) {
+  #try { padding: 72px 0; }
+  .ti-app { grid-template-columns: 1fr; }
+  .ti-right, .ti-root { min-height: 0; }
+  .ti-state { min-height: 300px; }
+}
+@media (max-width: 600px) {
+  .ti-left { padding: 16px; }
+  .ti-recipe-body { grid-template-columns: 1fr; }
+  .ti-recipe-body > section + section { border-left: 0; border-top: var(--line-thin); }
+  .ti-recipe-head, .ti-recipe-body > section, .ti-recipe-foot { padding-left: 16px; padding-right: 16px; }
+  .ti-btn { flex: 1 1 100%; }
+  .ti-meal { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ti-pot span, .ti-recipe { animation: none; }
+}
